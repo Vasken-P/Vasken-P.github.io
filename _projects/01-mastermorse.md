@@ -2,7 +2,7 @@
 title: "MasterMorse"
 order: 1
 summary: "A desktop app that makes learning Morse code accessible, with a guidebook, an alphabet reference and a scored quiz. Built in 12 hours at HackDécouverte 2026."
-role: "Hackathon, team of 4. I was the only programmer and built the app."
+role: "Hackathon, team of 4. I was the only experienced programmer and served as team leader."
 stack: "C# · .NET 10 · WPF · MVP architecture"
 year: "2026"
 tags: [Hackathon, C#, WPF, MVP, AI-assisted]
