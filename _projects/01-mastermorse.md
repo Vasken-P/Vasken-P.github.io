@@ -22,7 +22,7 @@ Have you ever wanted to learn Morse code but found most resources dry or hard to
 
 ## Why I built it
 
-I built it at **HackDécouverte 2026**, a 12-hour hackathon. We competed as a team of four, but I was the only one who knew how to code, so I built the app essentially on my own.
+I built it at **HackDécouverte 2026**, a 12-hour hackathon. We competed as a team of four, but I was the only experienced programmer, so I built most of the app myself and stepped up as team leader.
 
 ## How I built it
 
