@@ -1,0 +1,35 @@
+# ============================================================
+#  SITE SETTINGS
+# ============================================================
+title: "Vasken"                         
+tagline: "Building software that makes people's day better"
+description: "Vasken, a Computer Science student at John Abbott College aiming for cybersecurity or game development. Projects, skills and experience."
+email: "vasken.poitras@gmail.com"
+github_username: "Vasken-P"
+linkedin_url: ""                        # optional: full LinkedIn URL
+location: "Montréal, QC"
+resume_pdf: ""                          # optional: e.g. /assets/resume.pdf
+
+# If your repo is named <username>.github.io leave baseurl empty.
+# If it's any other name (e.g. "portfolio"), set baseurl: "/portfolio"
+url: "https://vasken-p.github.io"
+baseurl: ""
+
+# Each file in _projects/ becomes its own page at /projects/<name>/
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "" }
+    values: { layout: default }
+
+markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

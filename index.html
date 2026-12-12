@@ -1,0 +1,114 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+{% assign projects = site.projects | sort: "order" %}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow mono">{{ site.location }} · Cybersecurity · Game development</p>
+      <h1>Hi, I'm {{ site.title }}.<br><span class="accent">{{ site.tagline }}.</span></h1>
+      <p class="lede">{{ p.intro }}</p>
+      <div class="hero-actions">
+        <a class="btn" href="#projects">See my work</a>
+        <a class="btn btn-ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
+        {% if site.resume_pdf != "" %}<a class="btn btn-ghost" href="{{ site.resume_pdf | relative_url }}">Résumé (PDF)</a>{% endif %}
+      </div>
+    </div>
+    <div class="terminal" aria-hidden="true">
+      <div class="terminal-bar"><i></i><i></i><i></i><span class="mono">~/portfolio</span></div>
+<pre class="mono"><span class="c">$</span> whoami
+{{ site.title }}
+<span class="c">$</span> ls projects/
+{% for pr in projects %}{{ pr.repo }}/
+{% endfor %}<span class="c">$</span> <span class="cursor">▍</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2><span class="num mono">01</span> Projects</h2>
+      <p>Each project has its own page with details and a link to the source on GitHub.</p>
+    </div>
+    <div class="cards">
+      {% for pr in projects %}
+      <article class="card">
+        <a class="card-link" href="{{ pr.url | relative_url }}" aria-label="Read more about {{ pr.title }}"></a>
+        <p class="card-num mono">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</p>
+        <h3>{{ pr.title }}</h3>
+        <p>{{ pr.summary }}</p>
+        <ul class="tags">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        <div class="card-foot mono">
+          <span>Details →</span>
+          {% if pr.repo_url %}{% assign rurl = pr.repo_url %}{% else %}{% capture rurl %}https://github.com/{{ site.github_username }}/{{ pr.repo }}{% endcapture %}{% endif %}
+          <a class="repo-link" href="{{ rurl }}" target="_blank" rel="noopener">{{ pr.repo }} ↗</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section alt">
+  <div class="wrap two-col">
+    <div class="section-head">
+      <h2><span class="num mono">02</span> About</h2>
+    </div>
+    <div class="prose">
+      {% for para in p.about %}<p>{{ para }}</p>{% endfor %}
+      {% if p.highlights and p.highlights.size > 0 %}
+      <h3>Highlights</h3>
+      <ul class="timeline">
+        {% for h in p.highlights %}
+        <li><span class="mono">{{ h.year }}</span><div><strong>{{ h.title }}</strong><br>{{ h.detail }}</div></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <div class="wrap two-col">
+    <div class="section-head">
+      <h2><span class="num mono">03</span> Skills</h2>
+    </div>
+    <div class="skills">
+      {% for g in p.skills %}
+      <div class="skill-group">
+        <h3 class="mono">{{ g.group }}</h3>
+        <ul class="chips">{% for s in g.items %}<li>{{ s }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="beyond" class="section alt">
+  <div class="wrap two-col">
+    <div class="section-head">
+      <h2><span class="num mono">04</span> Beyond code</h2>
+      <p>Volunteering, community, and the things I do for fun.</p>
+    </div>
+    <div class="beyond">
+      {% for b in p.beyond_code %}
+      <div class="beyond-item"><h3>{{ b.title }}</h3><p>{{ b.detail }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section contact">
+  <div class="wrap">
+    <h2><span class="num mono">05</span> Let's talk</h2>
+    <p class="lede">I'm looking for opportunities in cybersecurity and game development. The fastest way to reach me is email.</p>
+    <div class="hero-actions">
+      <a class="btn" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      {% if site.linkedin_url != "" %}<a class="btn btn-ghost" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+      <a class="btn btn-ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
