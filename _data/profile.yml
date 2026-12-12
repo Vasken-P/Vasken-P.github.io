@@ -36,8 +36,7 @@ skills:
 highlights:
   - title: "HackDécouverte 2026: built MasterMorse in 12 hours"
     year: "2026"
-    detail: "The only programmer on a team of four. I shipped a working Morse code learning app by directing two AIs through detailed requirements."
-
+    detail: "Team leader and the only experienced programmer on a team of four. I shipped a working Morse code learning app by directing two AIs through detailed requirements."
 # Volunteer work, clubs, sports, music, art: anything showing creativity or leadership
 beyond_code:
   - title: "Community service: tech sale"
