@@ -3,7 +3,13 @@
 <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} · {{ site.tagline }}{% endif %}</title>
 <meta name="description" content="{{ page.summary | default: site.description | strip_html | escape }}">
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<script>
+  // Elevator doors start shut if we just rode here, so they can slide open.
+  try { if (sessionStorage.getItem("hq-ride")) document.documentElement.classList.add("doors-shut"); } catch (e) {}
+  // Quick view: show every floor's text as plain panels instead of hiding it in objects.
+  try { if (localStorage.getItem("hq-quick") === "1") document.documentElement.classList.add("quick"); } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">

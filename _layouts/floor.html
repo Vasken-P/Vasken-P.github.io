@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% include head.html %}
+</head>
+{% assign here = page.floor | default: 0 %}
+{% assign f = site.data.floors[here] %}
+{% assign r = f.room %}
+{% capture room_img %}{{ '/assets/img/room/' | relative_url }}{% endcapture %}
+{% assign body_text = content | strip %}
+<body class="hq room-{{ r.kind }}{% if body_text != "" %} doc{% else %} explore{% endif %}" data-floor="{{ here }}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="room-bg" aria-hidden="true"
+       style="--view: url('{{ '/assets/img/views/floor-' | append: here | append: '.png' | relative_url }}'); --floor-tile: url('{{ room_img }}{{ r.floor }}');{% if r.wall %} --wall-tile: url('{{ room_img }}{{ r.wall }}');{% endif %}">
+    <div class="rb-wall"></div>
+    {% if r.piece %}<img class="rb-piece" src="{{ room_img }}{{ r.piece }}" alt="">{% endif %}
+    <div class="rb-ceiling"></div>
+    <div class="rb-floor"></div>
+  </div>
+  <div class="elevator-wall" aria-hidden="true"><span class="elev-sign">▲ Elevator ▼</span></div>
+
+  {% include stage.html %}
+
+  <header class="floor-bar">
+    <a class="hq-sign" href="{{ '/' | relative_url }}" data-exit aria-label="Exit to the street view">
+      {% include emblem.svg %}<span>{{ site.title }}'s HQ</span>
+    </a>
+    <p class="floor-plate"><span>Floor {{ f.label }}</span>{{ f.name }}</p>
+  </header>
+
+  <main id="main" class="room">
+    {% if body_text != "" %}
+      {{ content }}
+    {% else %}
+      {% assign p = site.data.profile %}
+      <header class="screen floor-head">
+        <h1 class="title"><span>{{ f.heading[0] }}</span><span class="accent">{{ f.heading[1] }}</span></h1>
+        <p class="explore-hint"><span aria-hidden="true">✦</span> Click anything that sparkles. Click it again to put it away. <span aria-hidden="true">✦</span></p>
+        <p class="lede quick-only">{{ f.blurb }}</p>
+      </header>
+      <div class="infos">
+        {% for o in f.objects %}
+          {% for k in o.kids %}{% assign obj = k %}{% include info.html %}{% endfor %}
+          {% if o.info %}{% assign obj = o %}{% include info.html %}{% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </main>
+
+  {% include elevator.html %}
+
+  <footer class="keybar">
+    <span class="keys-desktop">U / D&nbsp;ELEVATOR</span>
+    <span class="keys-desktop">L, 1–5&nbsp;GO TO FLOOR</span>
+    <span class="keys-desktop">ESC&nbsp;EXIT</span>
+    <span class="keys-touch">TAP ▲ ▼ TO RIDE</span>
+    <span>?&nbsp;HELP</span>
+    <button type="button" class="quick-btn" data-quick-btn aria-pressed="false">Q&nbsp;QUICK VIEW: <b>OFF</b></button>
+    <span class="keybar-copy">© {{ site.time | date: "%Y" }} {{ site.title }} · Jekyll + GitHub Pages</span>
+  </footer>
+
+  <div class="doors" aria-hidden="true">
+    <i class="door-l"></i><i class="door-r"></i>
+    <span class="doors-display"><b id="doors-dir">■</b><b id="doors-num">{{ f.label }}</b></span>
+  </div>
+
+  {% include briefing.html %}
+  <script src="{{ '/assets/js/hq.js' | relative_url }}"></script>
+</body>
+</html>

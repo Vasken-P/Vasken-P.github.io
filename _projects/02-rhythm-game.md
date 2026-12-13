@@ -1,12 +1,15 @@
 ---
 title: "Rhythm Game (Guitar Hero–style)"
 order: 2
+floor: 4                  # the HQ floor where this project lives
+redirect_from: /projects/02-rhythm-game/
 summary: "A rhythm game that plays community-made .chart files in sync with 8-bit covers of Good Kid songs. My favourite project so far."
 role: "Game Programming final project, built with one classmate. Still in development."
 year: "2026"
 tags: [Game dev, Audio sync, Teamwork, AI-assisted]
 repo: "game-programming-final-project-group-6"
 repo_url: "https://github.com/JAC-CS-Game-Programming-F26/game-programming-final-project-group-6"
+private: true             # set to false once the repo is public
 youtube: ""
 image: ""
 ---

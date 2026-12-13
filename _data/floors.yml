@@ -1,0 +1,99 @@
+# ============================================================
+#  THE HQ'S FLOORS, bottom to top
+#  The elevator, the lobby directory and every room are built from this file.
+#
+#  room:     how the floor is drawn (window = city view, interior = solid wall)
+#  objects:  things standing in the room
+#    sprite: image in assets/img/room/sprites/ (sizes are in _data/sprites.yml)
+#    x:      horizontal position, % of the room width (centre of the object)
+#    y:      height above the floor line, in art pixels (0 = standing on the floor)
+#    info:   what it shows when clicked. Leave it out for decoration.
+#            who · mission · story · badges · diary · skills · contact
+#            career:0/1/2 (the roadmap pins) · project:<file name in _projects>
+#    label:  the object's name, shown on the panel and to screen readers
+#    kids:   smaller clickable things attached to an object (dx, dy in art pixels)
+# ============================================================
+- level: 0
+  label: "L"
+  name: "Lobby"
+  url: /hq/
+  heading: ["Welcome to", "Vasken's HQ"]
+  blurb: "Reception. Who I am, in one screen."
+  room: { kind: window, floor: floor-0.png }
+  objects:
+    - { sprite: plant-a, x: 10, y: 0 }
+    - { sprite: desk, x: 50, y: 0, info: who, label: "Reception desk" }
+    - { sprite: plant-b, x: 72, y: 0 }
+    - { sprite: plant-c, x: 82, y: 0 }
+    - { sprite: plant-d, x: 91, y: 0 }
+
+- level: 1
+  label: "1"
+  name: "Career plan"
+  url: /hq/career/
+  heading: ["Floor 1", "Career plan"]
+  blurb: "Where I am now, what's next, and where I'm headed."
+  room: { kind: interior, wall: wall-1.png, floor: floor-1.png }
+  objects:
+    - sprite: roadmap
+      x: 56
+      y: 58
+      kids:
+        - { sprite: pin-now, dx: 23, dy: 37, info: "career:0", label: "Roadmap pin: NOW" }
+        - { sprite: pin-next, dx: 65, dy: 16, info: "career:1", label: "Roadmap pin: NEXT" }
+        - { sprite: pin-goal, dx: 103, dy: 0, info: "career:2", label: "Roadmap pin: GOAL" }
+    - { sprite: chair-l, x: 27, y: 0 }
+    - { sprite: holo-table, x: 50, y: 0, info: mission, label: "Holo-table" }
+    - { sprite: chair-r, x: 73, y: 0 }
+
+- level: 2
+  label: "2"
+  name: "Origin"
+  url: /hq/origin/
+  heading: ["Floor 2", "Origin story"]
+  blurb: "My story, my badges, and a diary of milestones."
+  room: { kind: window, floor: floor-2.png }
+  objects:
+    - { sprite: frame, x: 20, y: 64, info: story, label: "Framed photo" }
+    - { sprite: trophy-case, x: 46, y: 0, info: badges, label: "Trophy case" }
+    - { sprite: diary, x: 68, y: 0, info: diary, label: "Diary" }
+    - { sprite: plant-c, x: 84, y: 0 }
+    - { sprite: plant-b, x: 92, y: 0 }
+
+- level: 3
+  label: "3"
+  name: "Lab"
+  url: /hq/lab/
+  heading: ["Floor 3", "Gadget lab"]
+  blurb: "My skills, and the Morse code project I built at a hackathon."
+  room: { kind: interior, wall: wall-3.png, piece: monitors.png, floor: floor-3.png }
+  objects:
+    - { sprite: rack, x: 16, y: 0, info: skills, label: "Gadget rack" }
+    - { sprite: workbench, x: 48, y: 0 }
+    - { sprite: chair-r, x: 64, y: 0 }
+    - { sprite: telegraph, x: 82, y: 0, info: "project:01-mastermorse", label: "Old Morse telegraph" }
+
+- level: 4
+  label: "4"
+  name: "Lounge"
+  url: /hq/lounge/
+  heading: ["Floor 4", "The lounge"]
+  blurb: "Kick back with my rhythm game and my calendar app."
+  room: { kind: window, floor: floor-4.png }
+  objects:
+    - { sprite: calendar, x: 15, y: 62, info: "project:03-calendar-app", label: "Wall calendar" }
+    - { sprite: lamp, x: 30, y: 0 }
+    - { sprite: lounge-set, x: 50, y: 0 }
+    - { sprite: arcade, x: 74, y: 0, info: "project:02-rhythm-game", label: "Arcade cabinet" }
+    - { sprite: plant-a, x: 88, y: 0 }
+
+- level: 5
+  label: "5"
+  name: "Signal deck"
+  url: /hq/signal/
+  heading: ["Top floor", "Signal deck"]
+  blurb: "The top of the tower. Contact me from here."
+  room: { kind: window, floor: floor-5.png }
+  objects:
+    - { sprite: telescope, x: 24, y: 0 }
+    - { sprite: console, x: 56, y: 0, info: contact, label: "Beacon console" }

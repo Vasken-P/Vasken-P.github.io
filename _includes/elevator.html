@@ -1,0 +1,29 @@
+{% assign floors = site.data.floors %}
+{% assign here = page.floor | default: 0 %}
+{% assign up_i = here | plus: 1 %}
+{% assign down_i = here | minus: 1 %}
+<nav class="elevator" aria-label="Elevator">
+  <div class="elev-display" aria-hidden="true">
+    <span class="elev-dir" id="elev-dir">■</span>
+    <span class="elev-num" id="elev-num">{{ floors[here].label }}</span>
+  </div>
+  <div class="elev-arrows">
+    {% if up_i < floors.size %}
+    <a class="elev-btn" href="{{ floors[up_i].url | relative_url }}" data-ride="{{ up_i }}" aria-label="Elevator up to {{ floors[up_i].name }}" title="Up to {{ floors[up_i].name }} (U)">▲</a>
+    {% else %}
+    <span class="elev-btn off" aria-hidden="true" title="Top floor">▲</span>
+    {% endif %}
+    {% if down_i >= 0 %}
+    <a class="elev-btn" href="{{ floors[down_i].url | relative_url }}" data-ride="{{ down_i }}" aria-label="Elevator down to {{ floors[down_i].name }}" title="Down to {{ floors[down_i].name }} (D)">▼</a>
+    {% else %}
+    <span class="elev-btn off" aria-hidden="true" title="Ground floor">▼</span>
+    {% endif %}
+  </div>
+  <ol class="elev-floors">
+    {% for f in floors reversed %}
+    <li><a href="{{ f.url | relative_url }}" data-ride="{{ f.level }}"{% if f.level == here %} class="here" aria-current="page"{% endif %} title="{{ f.name }} ({{ f.level }})"><b>{{ f.label }}</b><span>{{ f.name }}</span></a></li>
+    {% endfor %}
+  </ol>
+  <a class="elev-exit" href="{{ '/' | relative_url }}" data-exit title="Exit to the street (Esc)">Exit</a>
+  <button class="elev-help" type="button" data-help aria-label="How the elevator works">?</button>
+</nav>

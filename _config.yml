@@ -15,19 +15,22 @@ resume_pdf: ""                          # optional: e.g. /assets/resume.pdf
 url: "https://vasken-p.github.io"
 baseurl: ""
 
-# Each file in _projects/ becomes its own page at /projects/<name>/
+# Each file in _projects/ becomes a briefing room at /hq/projects/<name>/ (on the floor set in its front matter)
 collections:
   projects:
     output: true
-    permalink: /projects/:name/
+    permalink: /hq/projects/:name/
 
 defaults:
   - scope: { path: "", type: projects }
     values: { layout: project }
   - scope: { path: "" }
-    values: { layout: default }
+    values: { layout: floor }
 
+permalink: pretty
 markdown: kramdown
+plugins:
+  - jekyll-redirect-from
 exclude:
   - README.md
   - Gemfile

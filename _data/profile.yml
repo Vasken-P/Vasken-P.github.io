@@ -1,12 +1,15 @@
 # ============================================================
 #  ABOUT YOU
+#  Every block here is shown by a clickable object in the HQ
+#  (see `objects:` in _data/floors.yml), or as plain text in quick view.
 # ============================================================
+
+# Lobby → reception desk
 intro: >-
   I'm a Computer Science student at John Abbott College. I want to build software
   that keeps people safe or keeps them entertained, and I take on every project,
   big or small, with the care of a magnum opus.
 
-# The "Hero file" card at the top of the homepage
 hero_file:
   - label: Alias
     value: Vasken-P
@@ -17,24 +20,51 @@ hero_file:
   - label: Mission
     value: Keep people safe, keep them entertained, and make their day better
 
-about:
-  - >-
-    I'm studying Computer Science at John Abbott College, where my focus is security.
-    Building my coding skills taught me to see a task through even when the odds
-    are against me. Two of my projects were finished with no other
-    programmers left on the team.
-  - >-
-    Right now I'm building the Kotlin front end of the JAC Active Portfolio
-    innovation hub, a site where the college's coders store their projects in
-    relevant groups, ready to run from the browser. It's teaching me proper Kotlin
-    practices and how to work in a small dev team.
-  - >-
-    Where I'm headed: cybersecurity or game development. They look like opposite
-    paths, but they share the same goal for me. I want my work to help people,
-    either by keeping them safe or by keeping them entertained. Either way, I want
-    the people who use what I build to feel better about their day. Companies on
-    my wishlist include EA Sports, Ubisoft Montréal, CGI and Flare.
+# Floor 1 (Career plan) → roadmap pins. Edit these freely: they're your plans.
+career:
+  - pin: NOW
+    title: "Studying and building"
+    text: >-
+      I'm studying Computer Science at John Abbott College with a focus on security,
+      and building the Kotlin front end of the JAC Active Portfolio innovation hub.
+  - pin: NEXT
+    title: "Into the industry"
+    text: >-
+      I'm looking for opportunities in cybersecurity or game development, where I can
+      learn from experienced teams and ship work that real people use.
+  - pin: GOAL
+    title: "Where I want to be"
+    text: >-
+      Working at a company that keeps people safe or keeps them entertained.
+      Companies on my wishlist include EA Sports, Ubisoft Montréal, CGI and Flare.
 
+# Floor 1 → holo-table
+mission: >-
+  Cybersecurity and game development look like opposite paths, but they share the
+  same goal for me. I want my work to help people, either by keeping them safe or by
+  keeping them entertained. Either way, I want the people who use what I build to
+  feel better about their day.
+
+# Floor 2 (Origin) → framed photo
+story: >-
+  I'm studying Computer Science at John Abbott College, where my focus is security.
+  Building my coding skills taught me to see a task through even when the odds are
+  against me. Two of my projects were finished with no other programmers left on the team.
+
+# Floor 2 → trophy case. Hackathons, awards, certificates.
+highlights:
+  - title: "HackDécouverte 2026: built MasterMorse in 12 hours"
+    year: "2026"
+    detail: "Team leader and the only experienced programmer on a team of four. I shipped a working Morse code learning app by directing two AIs through detailed requirements."
+
+# Floor 2 → diary. My history in the field outside regular coursework: community work and other milestones.
+milestones:
+  - title: "Community service: tech sale"
+    detail: "I handled quality assurance: bringing in the old equipment, testing that each item worked, and marking it ready to sell, so buyers could trust what they took home."
+  - title: "JAC Active Portfolio innovation hub"
+    detail: "I'm building the Kotlin front end of a college-wide site where student coders store their projects in relevant groups, ready to run from the browser. It's teaching me proper Kotlin practices and how to work in a small dev team."
+
+# Floor 3 (Lab) → gadget rack
 skills:
   - group: Languages
     items: [C#, Kotlin, XAML, SQL, Markdown]
@@ -42,15 +72,3 @@ skills:
     items: [.NET / WPF, Visual Studio, SQLite, Git & GitHub, GitHub Actions, Jekyll]
   - group: Practices
     items: [MVP architecture, Unit testing, User stories & story points, Prompt engineering, Team projects]
-
-# Hackathons, awards, certificates. Delete the section entries you don't have.
-highlights:
-  - title: "HackDécouverte 2026: built MasterMorse in 12 hours"
-    year: "2026"
-    detail: "Team leader and the only experienced programmer on a team of four. I shipped a working Morse code learning app by directing two AIs through detailed requirements."
-# Volunteer work, clubs, sports, music, art: anything showing creativity or leadership
-beyond_code:
-  - title: "Community service: tech sale"
-    detail: "I handled quality assurance: bringing in the old equipment, testing that each item worked, and marking it ready to sell, so buyers could trust what they took home."
-  - title: "JAC Active Portfolio innovation hub"
-    detail: "Building the Kotlin front end of a college-wide site where student coders share runnable projects."

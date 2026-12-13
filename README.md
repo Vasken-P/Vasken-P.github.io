@@ -4,20 +4,40 @@ My personal portfolio site, built with **Jekyll** (a Ruby static site generator)
 
 **Live site:** https://vasken-p.github.io
 
+## How the site works
+
+The homepage is the **outside of an 8-bit HQ tower**. It opens at street level, and scrolling up climbs the tower. Clicking the yellow door goes inside, where each floor is its own page. An elevator panel on the right moves between floors (keyboard: `U`/`D`, `L` and `1`–`5`, `Esc` to exit).
+
+Inside, the text is hidden in the room: **objects that glow and sparkle open a panel when clicked**, and a second click puts it away. **Quick view** (the switch on the landing page, or `Q` inside) shows every floor as plain text instead.
+
+| Floor | Room | Clickable objects |
+|---|---|---|
+| L | Lobby | Reception desk: who I am |
+| 1 | Career plan | Roadmap pins NOW / NEXT / GOAL, holo-table: why I do this |
+| 2 | Origin | Framed photo: my story · trophy case: badges · diary: milestones |
+| 3 | Gadget lab | Gadget rack: skills · Morse telegraph: MasterMorse |
+| 4 | Lounge | Arcade cabinet: rhythm game · wall calendar: calendar app |
+| 5 | Signal deck | Beacon console: contact |
+
+Everything is driven by data: the rooms and their objects are in `_data/floors.yml`, and the text they show is in `_data/profile.yml` and `_projects/`.
+
 ## Structure
 
 | Path | What's in it |
 |---|---|
 | `_config.yml` | Name, email, GitHub username, links |
-| `_data/profile.yml` | About text, skills, highlights, volunteer work and hobbies |
-| `_projects/*.md` | One file per project. Each becomes its own page at `/projects/<name>/` |
-| `_layouts/`, `_includes/` | HTML templates |
-| `assets/css/style.css` | All styles (light and dark mode) |
-| `assets/js/site.js` | Mobile menu, active-section nav, scroll-in animations |
+| `_data/profile.yml` | Intro, hero file, career plan, mission, story, badges, diary milestones, skills |
+| `_data/floors.yml` | The floors: names, links, how each room is drawn, and its objects (position, sprite, what it opens) |
+| `_data/sprites.yml` | Size of every object sprite (generated with the art) |
+| `_projects/*.md` | One briefing room per project, on the floor set by `floor:`. Set `private: true` to hide a repo link |
+| `_layouts/` | `outside` (tower), `floor` (every interior page), `project` (briefing rooms) |
+| `_includes/stage.html`, `info.html` | The room's objects, and the panel each one opens |
+| `assets/js/tower.js` | Draws the tower on a canvas |
+| `assets/js/hq.js` | Elevator rides, doors, guide prompt, keyboard shortcuts |
+| `assets/img/views/` | The window view for each floor, higher floors see more sky |
+| `assets/img/room/` | Room art: ceiling, floor and wall tiles, lab monitors, and every object in `sprites/` |
 
-## Adding a project
-
-Copy one of the files in `_projects/`, change the front matter (`title`, `summary`, `repo`, `tags`, and optionally `youtube` for a pitch video ID), and write the page body in Markdown.
+All the pixel art is original and generated with code.
 
 ## Run it locally
 

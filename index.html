@@ -1,138 +1,33 @@
 ---
-layout: default
+layout: outside
+title: "Vasken's HQ"
 ---
-{% assign p = site.data.profile %}
-{% assign h = p.hero_file %}
-{% assign projects = site.projects | sort: "order" %}
+<div id="scene" class="scene">
+  <canvas id="tower" aria-hidden="true"></canvas>
 
-<section class="hero halftone">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="caption">Meanwhile, in {{ site.location }}…</p>
-      <h1>Hi, I'm <span class="hero-name">{{ site.title }}</span>!</h1>
-      <div class="bubble"><p>{{ site.tagline }}.</p></div>
-      <p class="lede">{{ p.intro }}</p>
-      <div class="hero-actions">
-        <a class="btn" href="#projects">See my missions</a>
-        <a class="btn btn-ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
-        {% if site.resume_pdf != "" %}<a class="btn btn-ghost" href="{{ site.resume_pdf | relative_url }}">Résumé (PDF)</a>{% endif %}
-      </div>
-    </div>
+  <p class="sky-sign pixel-box" data-at="deck" data-side="left"><span class="tag">Top floor</span>The Signal deck. That's where you can reach me.</p>
+  <p class="sky-sign pixel-box" data-at="pod" data-side="right"><span class="tag">Floors 1–4</span>My career plan, origin story, lab and lounge. Click what sparkles inside.</p>
+  <p class="sky-sign pixel-box" data-at="shaft" data-side="left"><span class="tag">Built to protect &amp; entertain</span>Security keeps people safe. Games make their day better. This HQ does both.</p>
+  <p class="sky-sign pixel-box" data-at="base" data-side="right"><span class="tag">Welcome</span>This is Vasken's HQ. Head down to the yellow door to go inside.</p>
 
-    <aside class="hero-card panel" aria-label="Hero file">
-      <div class="hero-card-top">
-        {% include emblem.svg class="hero-emblem" id="hero" %}
-        <div>
-          <p class="hero-card-label">Hero file</p>
-          <p class="hero-card-name">{{ site.title }}</p>
-        </div>
-      </div>
-      <dl class="hero-stats">
-        {% for row in h %}
-        <div><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>
-        {% endfor %}
-      </dl>
-    </aside>
-  </div>
-</section>
+  <div id="door-sign" class="door-sign" aria-hidden="true">▼ ENTER ▼</div>
+  <a id="door" class="door" href="{{ '/hq/' | relative_url }}" data-enter aria-label="Enter Vasken's HQ through the front door"></a>
+</div>
 
-<section id="projects" class="section">
-  <div class="wrap">
-    <header class="section-head">
-      <p class="kicker">Projects</p>
-      <h2>Missions</h2>
-      <p>Each mission has its own page with details and a link to the source on GitHub.</p>
-    </header>
-    <div class="cards">
-      {% for pr in projects %}
-      <article class="card panel tone-{{ forloop.index | modulo: 3 }}">
-        <a class="card-link" href="{{ pr.url | relative_url }}" aria-label="Read more about {{ pr.title }}"></a>
-        <div class="card-band halftone">
-          <span class="issue">Issue #{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
-          <span class="card-year">{{ pr.year }}</span>
-        </div>
-        <div class="card-body">
-          <h3>{{ pr.title }}</h3>
-          <p>{{ pr.summary }}</p>
-          <ul class="tags">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>
-          <div class="card-foot">
-            <span class="card-more">Read the mission →</span>
-            {% if pr.repo_url %}{% assign rurl = pr.repo_url %}{% else %}{% capture rurl %}https://github.com/{{ site.github_username }}/{{ pr.repo }}{% endcapture %}{% endif %}
-            <a class="repo-link" href="{{ rurl }}" target="_blank" rel="noopener">Code ↗</a>
-          </div>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+<header class="street-sign pixel-box">
+  <a href="{{ '/hq/' | relative_url }}" data-enter class="street-sign-link">
+    {% include emblem.svg %}
+    <span><strong>{{ site.title }}'s HQ</strong><small>{{ site.tagline }}</small></span>
+  </a>
+</header>
 
-<section id="about" class="section alt">
-  <div class="wrap two-col">
-    <header class="section-head">
-      <p class="kicker">About me</p>
-      <h2>Origin story</h2>
-    </header>
-    <div class="story">
-      {% for para in p.about %}
-      <div class="story-panel panel"><p>{{ para }}</p></div>
-      {% endfor %}
-      {% if p.highlights and p.highlights.size > 0 %}
-      <h3 class="sub">Badges earned</h3>
-      <ul class="badges">
-        {% for b in p.highlights %}
-        <li class="panel"><span class="badge-star" aria-hidden="true">★</span><div><span class="badge-year">{{ b.year }}</span><strong>{{ b.title }}</strong><p>{{ b.detail }}</p></div></li>
-        {% endfor %}
-      </ul>
-      {% endif %}
-    </div>
-  </div>
-</section>
+<label class="quick-switch pixel-box">
+  <input type="checkbox" data-quick>
+  <span class="switch" aria-hidden="true"><i></i></span>
+  <span class="quick-text"><strong>Quick view</strong><small>Skip the exploring, show plain text</small></span>
+</label>
 
-<section id="skills" class="section">
-  <div class="wrap two-col">
-    <header class="section-head">
-      <p class="kicker">Skills</p>
-      <h2>Powers &amp; gadgets</h2>
-    </header>
-    <div class="skills">
-      {% for g in p.skills %}
-      <div class="skill-group">
-        <h3>{{ g.group }}</h3>
-        <ul class="chips">{% for s in g.items %}<li>{{ s }}</li>{% endfor %}</ul>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+<p id="hint-up" class="hint pixel-box">▲ Scroll up to see the tower ▲</p>
+<p id="hint-down" class="hint pixel-box">▼ Head back down and click the door ▼</p>
 
-<section id="beyond" class="section alt">
-  <div class="wrap two-col">
-    <header class="section-head">
-      <p class="kicker">Community &amp; life outside class</p>
-      <h2>Off-duty heroics</h2>
-    </header>
-    <div class="beyond">
-      {% for b in p.beyond_code %}
-      <div class="beyond-item panel"><h3>{{ b.title }}</h3><p>{{ b.detail }}</p></div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="section contact">
-  <div class="wrap">
-    <div class="signal panel">
-      <div class="signal-rays" aria-hidden="true"></div>
-      {% include emblem.svg class="signal-emblem" id="signal" %}
-      <p class="kicker">Contact</p>
-      <h2>Send the signal</h2>
-      <p class="lede">Looking for someone to keep your users safe, or keep them entertained? I'm open to opportunities in cybersecurity and game development.</p>
-      <div class="hero-actions">
-        <a class="btn" href="mailto:{{ site.email }}">{{ site.email }}</a>
-        {% if site.linkedin_url != "" %}<a class="btn btn-ghost" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
-        <a class="btn btn-ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
+<noscript><p class="pixel-box noscript">JavaScript is off, so the tower can't be drawn. <a href="{{ '/hq/' | relative_url }}">Enter the HQ</a>.</p></noscript>

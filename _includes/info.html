@@ -1,0 +1,60 @@
+{% comment %} One block of content, opened by clicking an object (or listed in quick view). Uses `obj` and `p`. {% endcomment %}
+{% assign key = obj.info | split: ":" %}
+{% assign kind = key[0] %}
+<section class="info panel" id="info-{{ obj.info | slugify }}" aria-label="{{ obj.label }}">
+  <button class="info-close" type="button" aria-label="Close {{ obj.label }}">×</button>
+  <div class="info-inner">
+  <p class="label info-from">{{ obj.label }}</p>
+  {% case kind %}
+  {% when "who" %}
+    <div class="hero-file-top">{% include emblem.svg %}<div><p class="label">Hero file</p><h2 class="hero-file-name">{{ site.title }}</h2></div></div>
+    <p>{{ p.intro }}</p>
+    <dl class="facts">{% for row in p.hero_file %}<div><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>{% endfor %}</dl>
+  {% when "mission" %}
+    <h2>Why I do this</h2>
+    <p>{{ p.mission }}</p>
+  {% when "career" %}
+    {% assign idx = key[1] | plus: 0 %}
+    {% assign c = p.career[idx] %}
+    <p class="pin-tag pin-{{ idx }}">{{ c.pin }}</p>
+    <h2>{{ c.title }}</h2>
+    <p>{{ c.text }}</p>
+  {% when "story" %}
+    <h2>My story</h2>
+    <p>{{ p.story }}</p>
+  {% when "badges" %}
+    <h2>Badges earned</h2>
+    <ul class="badges">{% for b in p.highlights %}<li><span class="badge" aria-hidden="true">★</span><div><p class="label">{{ b.year }}</p><h3>{{ b.title }}</h3><p>{{ b.detail }}</p></div></li>{% endfor %}</ul>
+  {% when "diary" %}
+    <h2>Diary of milestones</h2>
+    <ol class="diary">{% for m in p.milestones %}<li><h3>{{ m.title }}</h3><p>{{ m.detail }}</p></li>{% endfor %}</ol>
+  {% when "skills" %}
+    <h2>Powers &amp; gadgets</h2>
+    {% for g in p.skills %}<p class="label">{{ g.group }}</p><ul class="chips">{% for s in g.items %}<li>{{ s }}</li>{% endfor %}</ul>{% endfor %}
+  {% when "contact" %}
+    <h2>Send the signal</h2>
+    <p>Need someone to keep your users safe, or keep them entertained? I'm open to opportunities in cybersecurity and game development.</p>
+    <div class="info-actions">
+      <a class="btn btn-go" href="mailto:{{ site.email }}">✉ Email me</a>
+      <button class="btn" type="button" data-copy="{{ site.email }}">Copy email</button>
+      <a class="btn" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
+      {% if site.linkedin_url != "" %}<a class="btn" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+    </div>
+    <p class="mono-line">{{ site.email }}</p>
+    <p class="copied" role="status" aria-live="polite"></p>
+  {% when "project" %}
+    {% assign pr = nil %}
+    {% for doc in site.projects %}{% if doc.url contains key[1] %}{% assign pr = doc %}{% endif %}{% endfor %}
+    <h2>{{ pr.title }}</h2>
+    <p>{{ pr.summary }}</p>
+    <ul class="tags">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    <dl class="facts"><div><dt>Role</dt><dd>{{ pr.role }}</dd></div>{% if pr.stack %}<div><dt>Stack</dt><dd>{{ pr.stack }}</dd></div>{% endif %}</dl>
+    <div class="info-actions">
+      <a class="btn btn-go" href="{{ pr.url | relative_url }}">▶ Full briefing</a>
+      {% if pr.private %}<span class="btn off">Code: coming soon</span>{% else %}
+      {% if pr.repo_url %}{% assign rurl = pr.repo_url %}{% else %}{% capture rurl %}https://github.com/{{ site.github_username }}/{{ pr.repo }}{% endcapture %}{% endif %}
+      <a class="btn" href="{{ rurl }}" target="_blank" rel="noopener">Code ↗</a>{% endif %}
+    </div>
+  {% endcase %}
+  </div>
+</section>

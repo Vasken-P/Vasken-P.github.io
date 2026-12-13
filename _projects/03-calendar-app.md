@@ -1,6 +1,8 @@
 ---
 title: "Home Calendar (WPF)"
 order: 3
+floor: 4                  # the HQ floor where this project lives
+redirect_from: /projects/03-calendar-app/
 summary: "A desktop calendar app for adding, organizing and filtering events by category and month, built on a provided calendar API."
 role: "Application Development 1 team project. I finished it after both teammates left."
 stack: "C# · .NET 8 · WPF · SQLite · MVP architecture · unit tests · GitHub Actions"

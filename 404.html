@@ -1,14 +1,11 @@
 ---
+layout: floor
+title: Wrong floor
+floor: 0
 permalink: /404.html
 ---
-<section class="section contact">
-  <div class="wrap">
-    <div class="signal panel">
-      <div class="signal-rays" aria-hidden="true"></div>
-      <p class="kicker">Error 404</p>
-      <h2>Zap! This page vanished.</h2>
-      <p class="lede">The link may be old, or the URL may have a typo.</p>
-      <div class="hero-actions"><a class="btn" href="{{ '/' | relative_url }}">Back to base</a></div>
-    </div>
-  </div>
+<section class="screen">
+  <h1 class="title"><span>Error 404</span><span class="accent">Wrong floor!</span></h1>
+  <p class="lede">This room doesn't exist. The link may be old, or the address may have a typo.</p>
+  <p><a class="btn btn-go" href="{{ '/hq/' | relative_url }}" data-ride="0">▶ Back to the lobby</a> <a class="btn" href="{{ '/' | relative_url }}" data-exit>Exit to the street</a></p>
 </section>

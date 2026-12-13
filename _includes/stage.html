@@ -1,0 +1,22 @@
+{% comment %} The room's objects, placed from _data/floors.yml. Objects with `info` are clickable. {% endcomment %}
+{% assign sprite_dir = '/assets/img/room/sprites/' | relative_url %}
+<div class="stage" role="group" aria-label="Things in this room">
+  {% for o in f.objects %}
+  {% assign sz = site.data.sprites[o.sprite] %}
+  <div class="obj" style="--x: {{ o.x }}; --y: {{ o.y | default: 0 }}; --w: {{ sz.w }}; --h: {{ sz.h }};">
+    {% if o.info %}
+    <button class="hot" type="button" data-info="info-{{ o.info | slugify }}" aria-controls="info-{{ o.info | slugify }}" aria-expanded="false" aria-label="{{ o.label }}">
+      <img src="{{ sprite_dir }}{{ o.sprite }}.png" alt=""><i class="sp sp1"></i><i class="sp sp2"></i><i class="sp sp3"></i>
+    </button>
+    {% else %}
+    <img src="{{ sprite_dir }}{{ o.sprite }}.png" alt="">
+    {% endif %}
+    {% for k in o.kids %}
+    {% assign ks = site.data.sprites[k.sprite] %}
+    <button class="hot kid" type="button" style="--dx: {{ k.dx }}; --dy: {{ k.dy }}; --w: {{ ks.w }}; --h: {{ ks.h }};" data-info="info-{{ k.info | slugify }}" aria-controls="info-{{ k.info | slugify }}" aria-expanded="false" aria-label="{{ k.label }}">
+      <img src="{{ sprite_dir }}{{ k.sprite }}.png" alt=""><i class="sp sp1"></i><i class="sp sp2"></i><i class="sp sp3"></i>
+    </button>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>

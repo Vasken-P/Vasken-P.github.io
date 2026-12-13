@@ -1,45 +1,38 @@
 ---
-layout: default
+layout: floor
 ---
 {% assign projects = site.projects | sort: "order" %}
-<article class="wrap project-page">
-  <a class="back" href="{{ '/#projects' | relative_url }}">← All missions</a>
+{% for p in projects %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+{% assign home = site.data.floors[page.floor] %}
+<a class="back" href="{{ home.url | relative_url }}">◀ Back to the {{ home.name }}</a>
 
-  <header class="project-head panel halftone">
-    <span class="issue">Issue #{{ page.order | prepend: "0" | slice: -2, 2 }} · {{ page.year }}</span>
-    <h1>{{ page.title }}</h1>
-    <p class="lede">{{ page.summary }}</p>
-    <ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
-    <div class="project-meta">
-      <span><strong>Role</strong> {{ page.role }}{% if page.stack %}<br><strong>Stack</strong> {{ page.stack }}{% endif %}</span>
-      {% if page.repo %}
-      {% if page.repo_url %}{% assign rurl = page.repo_url %}{% else %}{% capture rurl %}https://github.com/{{ site.github_username }}/{{ page.repo }}{% endcapture %}{% endif %}
-      <a class="btn" href="{{ rurl }}" target="_blank" rel="noopener">View code on GitHub ↗</a>
-      {% endif %}
-    </div>
-  </header>
-
-  {% if page.youtube and page.youtube != "" %}
-  <div class="video">
-    <iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}" title="{{ page.title }} pitch video" loading="lazy" allowfullscreen></iframe>
-  </div>
-  {% elsif page.image and page.image != "" %}
-  <img class="project-img" src="{{ page.image | relative_url }}" alt="Screenshot of {{ page.title }}">
+<header class="panel briefing-head">
+  <p class="label">Briefing room · Project {{ i | plus: 1 | prepend: "0" | slice: -2, 2 }} · {{ page.year }}</p>
+  <h1 class="title"><span class="accent">{{ page.title }}</span></h1>
+  <p class="lede">{{ page.summary }}</p>
+  <ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+  <dl class="briefing-meta">
+    <div><dt>Role</dt><dd>{{ page.role }}</dd></div>
+    {% if page.stack %}<div><dt>Stack</dt><dd>{{ page.stack }}</dd></div>{% endif %}
+  </dl>
+  {% if page.repo %}
+    {% if page.repo_url %}{% assign rurl = page.repo_url %}{% else %}{% capture rurl %}https://github.com/{{ site.github_username }}/{{ page.repo }}{% endcapture %}{% endif %}
+    {% if page.private %}<span class="btn off">Source code: coming soon</span>{% else %}<a class="btn btn-go" href="{{ rurl }}" target="_blank" rel="noopener">▶ View code on GitHub ↗</a>{% endif %}
   {% endif %}
+</header>
 
-  <div class="prose">
-    {{ content }}
-  </div>
+{% if page.youtube and page.youtube != "" %}
+<div class="panel video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}" title="{{ page.title }} pitch video" loading="lazy" allowfullscreen></iframe></div>
+{% elsif page.image and page.image != "" %}
+<img class="panel shot" src="{{ page.image | relative_url }}" alt="Screenshot of {{ page.title }}">
+{% endif %}
 
-  <nav class="project-pager" aria-label="More projects">
-    {% for p in projects %}
-      {% if p.url == page.url %}
-        {% assign i = forloop.index0 %}
-      {% endif %}
-    {% endfor %}
-    {% assign prev_i = i | minus: 1 %}
-    {% assign next_i = i | plus: 1 %}
-    {% if prev_i >= 0 %}<a href="{{ projects[prev_i].url | relative_url }}">← {{ projects[prev_i].title }}</a>{% else %}<span></span>{% endif %}
-    {% if next_i < projects.size %}<a href="{{ projects[next_i].url | relative_url }}">{{ projects[next_i].title }} →</a>{% endif %}
-  </nav>
+<article class="panel prose">
+  {{ content }}
 </article>
+
+<nav class="pager" aria-label="Other projects">
+  {% assign prev_i = i | minus: 1 %}{% assign next_i = i | plus: 1 %}
+  {% if prev_i >= 0 %}<a class="btn" href="{{ projects[prev_i].url | relative_url }}">◀ {{ projects[prev_i].title }}</a>{% else %}<span></span>{% endif %}
+  {% if next_i < projects.size %}<a class="btn" href="{{ projects[next_i].url | relative_url }}">{{ projects[next_i].title }} ▶</a>{% endif %}
+</nav>
