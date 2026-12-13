@@ -2,49 +2,64 @@
 layout: default
 ---
 {% assign p = site.data.profile %}
+{% assign h = p.hero_file %}
 {% assign projects = site.projects | sort: "order" %}
 
-<section class="hero">
+<section class="hero halftone">
   <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow mono">{{ site.location }} · Cybersecurity · Game development</p>
-      <h1>Hi, I'm {{ site.title }}.<br><span class="accent">{{ site.tagline }}.</span></h1>
+    <div class="hero-copy">
+      <p class="caption">Meanwhile, in {{ site.location }}…</p>
+      <h1>Hi, I'm <span class="hero-name">{{ site.title }}</span>!</h1>
+      <div class="bubble"><p>{{ site.tagline }}.</p></div>
       <p class="lede">{{ p.intro }}</p>
       <div class="hero-actions">
-        <a class="btn" href="#projects">See my work</a>
+        <a class="btn" href="#projects">See my missions</a>
         <a class="btn btn-ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
         {% if site.resume_pdf != "" %}<a class="btn btn-ghost" href="{{ site.resume_pdf | relative_url }}">Résumé (PDF)</a>{% endif %}
       </div>
     </div>
-    <div class="terminal" aria-hidden="true">
-      <div class="terminal-bar"><i></i><i></i><i></i><span class="mono">~/portfolio</span></div>
-<pre class="mono"><span class="c">$</span> whoami
-{{ site.title }}
-<span class="c">$</span> ls projects/
-{% for pr in projects %}{{ pr.repo }}/
-{% endfor %}<span class="c">$</span> <span class="cursor">▍</span></pre>
-    </div>
+
+    <aside class="hero-card panel" aria-label="Hero file">
+      <div class="hero-card-top">
+        {% include emblem.svg class="hero-emblem" id="hero" %}
+        <div>
+          <p class="hero-card-label">Hero file</p>
+          <p class="hero-card-name">{{ site.title }}</p>
+        </div>
+      </div>
+      <dl class="hero-stats">
+        {% for row in h %}
+        <div><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>
+        {% endfor %}
+      </dl>
+    </aside>
   </div>
 </section>
 
 <section id="projects" class="section">
   <div class="wrap">
-    <div class="section-head">
-      <h2><span class="num mono">01</span> Projects</h2>
-      <p>Each project has its own page with details and a link to the source on GitHub.</p>
-    </div>
+    <header class="section-head">
+      <p class="kicker">Projects</p>
+      <h2>Missions</h2>
+      <p>Each mission has its own page with details and a link to the source on GitHub.</p>
+    </header>
     <div class="cards">
       {% for pr in projects %}
-      <article class="card">
+      <article class="card panel tone-{{ forloop.index | modulo: 3 }}">
         <a class="card-link" href="{{ pr.url | relative_url }}" aria-label="Read more about {{ pr.title }}"></a>
-        <p class="card-num mono">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</p>
-        <h3>{{ pr.title }}</h3>
-        <p>{{ pr.summary }}</p>
-        <ul class="tags">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>
-        <div class="card-foot mono">
-          <span>Details →</span>
-          {% if pr.repo_url %}{% assign rurl = pr.repo_url %}{% else %}{% capture rurl %}https://github.com/{{ site.github_username }}/{{ pr.repo }}{% endcapture %}{% endif %}
-          <a class="repo-link" href="{{ rurl }}" target="_blank" rel="noopener">{{ pr.repo }} ↗</a>
+        <div class="card-band halftone">
+          <span class="issue">Issue #{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+          <span class="card-year">{{ pr.year }}</span>
+        </div>
+        <div class="card-body">
+          <h3>{{ pr.title }}</h3>
+          <p>{{ pr.summary }}</p>
+          <ul class="tags">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+          <div class="card-foot">
+            <span class="card-more">Read the mission →</span>
+            {% if pr.repo_url %}{% assign rurl = pr.repo_url %}{% else %}{% capture rurl %}https://github.com/{{ site.github_username }}/{{ pr.repo }}{% endcapture %}{% endif %}
+            <a class="repo-link" href="{{ rurl }}" target="_blank" rel="noopener">Code ↗</a>
+          </div>
         </div>
       </article>
       {% endfor %}
@@ -54,16 +69,19 @@ layout: default
 
 <section id="about" class="section alt">
   <div class="wrap two-col">
-    <div class="section-head">
-      <h2><span class="num mono">02</span> About</h2>
-    </div>
-    <div class="prose">
-      {% for para in p.about %}<p>{{ para }}</p>{% endfor %}
+    <header class="section-head">
+      <p class="kicker">About me</p>
+      <h2>Origin story</h2>
+    </header>
+    <div class="story">
+      {% for para in p.about %}
+      <div class="story-panel panel"><p>{{ para }}</p></div>
+      {% endfor %}
       {% if p.highlights and p.highlights.size > 0 %}
-      <h3>Highlights</h3>
-      <ul class="timeline">
-        {% for h in p.highlights %}
-        <li><span class="mono">{{ h.year }}</span><div><strong>{{ h.title }}</strong><br>{{ h.detail }}</div></li>
+      <h3 class="sub">Badges earned</h3>
+      <ul class="badges">
+        {% for b in p.highlights %}
+        <li class="panel"><span class="badge-star" aria-hidden="true">★</span><div><span class="badge-year">{{ b.year }}</span><strong>{{ b.title }}</strong><p>{{ b.detail }}</p></div></li>
         {% endfor %}
       </ul>
       {% endif %}
@@ -73,13 +91,14 @@ layout: default
 
 <section id="skills" class="section">
   <div class="wrap two-col">
-    <div class="section-head">
-      <h2><span class="num mono">03</span> Skills</h2>
-    </div>
+    <header class="section-head">
+      <p class="kicker">Skills</p>
+      <h2>Powers &amp; gadgets</h2>
+    </header>
     <div class="skills">
       {% for g in p.skills %}
       <div class="skill-group">
-        <h3 class="mono">{{ g.group }}</h3>
+        <h3>{{ g.group }}</h3>
         <ul class="chips">{% for s in g.items %}<li>{{ s }}</li>{% endfor %}</ul>
       </div>
       {% endfor %}
@@ -89,13 +108,13 @@ layout: default
 
 <section id="beyond" class="section alt">
   <div class="wrap two-col">
-    <div class="section-head">
-      <h2><span class="num mono">04</span> Beyond code</h2>
-      <p>Volunteering, community, and the things I do for fun.</p>
-    </div>
+    <header class="section-head">
+      <p class="kicker">Community &amp; life outside class</p>
+      <h2>Off-duty heroics</h2>
+    </header>
     <div class="beyond">
       {% for b in p.beyond_code %}
-      <div class="beyond-item"><h3>{{ b.title }}</h3><p>{{ b.detail }}</p></div>
+      <div class="beyond-item panel"><h3>{{ b.title }}</h3><p>{{ b.detail }}</p></div>
       {% endfor %}
     </div>
   </div>
@@ -103,12 +122,17 @@ layout: default
 
 <section id="contact" class="section contact">
   <div class="wrap">
-    <h2><span class="num mono">05</span> Let's talk</h2>
-    <p class="lede">I'm looking for opportunities in cybersecurity and game development. The fastest way to reach me is email.</p>
-    <div class="hero-actions">
-      <a class="btn" href="mailto:{{ site.email }}">{{ site.email }}</a>
-      {% if site.linkedin_url != "" %}<a class="btn btn-ghost" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
-      <a class="btn btn-ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="signal panel">
+      <div class="signal-rays" aria-hidden="true"></div>
+      {% include emblem.svg class="signal-emblem" id="signal" %}
+      <p class="kicker">Contact</p>
+      <h2>Send the signal</h2>
+      <p class="lede">Looking for someone to keep your users safe, or keep them entertained? I'm open to opportunities in cybersecurity and game development.</p>
+      <div class="hero-actions">
+        <a class="btn" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {% if site.linkedin_url != "" %}<a class="btn btn-ghost" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+        <a class="btn btn-ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </div>
   </div>
 </section>

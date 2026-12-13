@@ -6,6 +6,17 @@ intro: >-
   that keeps people safe or keeps them entertained, and I take on every project,
   big or small, with the care of a magnum opus.
 
+# The "Hero file" card at the top of the homepage
+hero_file:
+  - label: Alias
+    value: Vasken-P
+  - label: Base
+    value: John Abbott College, Montréal
+  - label: Powers
+    value: Cybersecurity · Game development
+  - label: Mission
+    value: Keep people safe, keep them entertained, and make their day better
+
 about:
   - >-
     I'm studying Computer Science at John Abbott College, where my focus is security.

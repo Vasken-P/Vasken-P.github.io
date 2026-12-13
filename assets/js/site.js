@@ -27,7 +27,7 @@ if ("IntersectionObserver" in window && sections.length) {
   sections.forEach((s) => spy.observe(s));
 
   // Fade sections in as they scroll into view
-  const items = document.querySelectorAll(".card, .beyond-item, .skill-group, .timeline li");
+  const items = document.querySelectorAll(".card, .beyond-item, .skill-group, .badges li, .story-panel");
   const reveal = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); reveal.unobserve(en.target); } });
   }, { threshold: 0.15 });

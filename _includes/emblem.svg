@@ -1,0 +1,17 @@
+<svg class="emblem {{ include.class }}" viewBox="0 0 120 140" role="img" aria-label="Vasken's emblem: a shield half security, half entertainment">
+  <defs>
+    <clipPath id="shield-{{ include.id | default: 'a' }}"><path d="M60 6 L112 22 V64 C112 98 90 122 60 134 C30 122 8 98 8 64 V22 Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#shield-{{ include.id | default: 'a' }})">
+    <rect x="0" y="0" width="60" height="140" fill="var(--hero-blue)"/>
+    <rect x="60" y="0" width="60" height="140" fill="var(--hero-red)"/>
+    <!-- keyhole: security -->
+    <circle cx="33" cy="52" r="9" fill="var(--paper)"/>
+    <path d="M28 58 L38 58 L41 80 L25 80 Z" fill="var(--paper)"/>
+    <!-- play button: entertainment -->
+    <path d="M78 44 L98 59 L78 74 Z" fill="var(--paper)"/>
+  </g>
+  <!-- V -->
+  <path d="M30 86 L46 86 L60 114 L74 86 L90 86 L66 128 L54 128 Z" fill="var(--hero-gold)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 6 L112 22 V64 C112 98 90 122 60 134 C30 122 8 98 8 64 V22 Z" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/>
+</svg>

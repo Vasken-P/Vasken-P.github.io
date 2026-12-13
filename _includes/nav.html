@@ -1,15 +1,15 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      {{ site.title }}
+      {% include emblem.svg class="brand-emblem" id="nav" %}
+      <span>{{ site.title }}</span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <nav id="nav-links" class="nav-links" aria-label="Main">
       <a href="{{ '/#projects' | relative_url }}">Projects</a>
       <a href="{{ '/#about' | relative_url }}">About</a>
       <a href="{{ '/#skills' | relative_url }}">Skills</a>
-      <a href="{{ '/#beyond' | relative_url }}">Beyond code</a>
+      <a href="{{ '/#beyond' | relative_url }}">Community</a>
       <a href="{{ '/#contact' | relative_url }}" class="nav-cta">Contact</a>
     </nav>
   </div>

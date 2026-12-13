@@ -3,10 +3,10 @@ layout: default
 ---
 {% assign projects = site.projects | sort: "order" %}
 <article class="wrap project-page">
-  <a class="back mono" href="{{ '/#projects' | relative_url }}">← All projects</a>
+  <a class="back" href="{{ '/#projects' | relative_url }}">← All missions</a>
 
-  <header class="project-head">
-    <p class="eyebrow mono">Project {{ page.order | prepend: "0" | slice: -2, 2 }} · {{ page.year }}</p>
+  <header class="project-head panel halftone">
+    <span class="issue">Issue #{{ page.order | prepend: "0" | slice: -2, 2 }} · {{ page.year }}</span>
     <h1>{{ page.title }}</h1>
     <p class="lede">{{ page.summary }}</p>
     <ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
@@ -31,7 +31,7 @@ layout: default
     {{ content }}
   </div>
 
-  <nav class="project-pager mono" aria-label="More projects">
+  <nav class="project-pager" aria-label="More projects">
     {% for p in projects %}
       {% if p.url == page.url %}
         {% assign i = forloop.index0 %}
