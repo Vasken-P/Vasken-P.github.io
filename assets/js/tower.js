@@ -294,13 +294,14 @@
     document.querySelectorAll("[data-at]").forEach((el) => {
       const at = el.dataset.at;
       const y = { deck: DECK_Y - 10, pod: POD_Y - 30, shaft: 760, base: BASE_TOP + 30 }[at];
-      if (narrow) { // full-width signs, stacked over the sky
-        el.style.left = "12px"; el.style.right = "12px"; el.style.maxWidth = "none";
+      const gap = at === "base" ? Math.min(W / 2 - 8, 95) : 40; // clear the HQ podium
+      const room = (W / 2 - gap - 12) * PX;
+      if (narrow || room < 200) { // not enough space beside the tower: centre the sign over the sky
+        const side = Math.max(12, (W * PX - 420) / 2);
+        el.style.left = side + "px"; el.style.right = side + "px"; el.style.maxWidth = "none";
         el.style.top = (at === "base" ? BASE_TOP * PX - el.offsetHeight - 70 : y * PX) + "px";
         return;
       }
-      const gap = at === "base" ? Math.min(W / 2 - 8, 95) : 40; // clear the HQ podium
-      const room = (W / 2 - gap - 12) * PX;
       el.style.maxWidth = Math.max(200, Math.min(320, room)) + "px";
       el.style.top = y * PX + "px";
       if (el.dataset.side === "left") { el.style.right = (W - cx + gap) * PX + "px"; el.style.left = "auto"; }

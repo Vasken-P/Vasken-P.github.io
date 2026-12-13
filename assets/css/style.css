@@ -416,7 +416,7 @@ html:not(.quick) body.explore .info.open {
   width: min(420px, calc(100vw - var(--col) - 24px));
   animation: pop-in .22s steps(3);
 }
-html:not(.quick) body.explore .info.open .info-inner { max-height: calc(100vh - 170px); overflow: auto; padding-right: 30px; }
+html:not(.quick) body.explore .info.open .info-inner { max-height: calc(100vh - 210px); overflow: auto; padding-right: 30px; }
 @keyframes pop-in { from { transform: scale(.85); opacity: 0; } }
 /* pointer from the panel to its object */
 .info.side-left::before, .info.side-right::before { content: ""; position: absolute; top: calc(var(--ay) - 12px); border: 12px solid transparent; }
@@ -456,3 +456,4 @@ html:not(.quick) body.explore .info.open { background: var(--panel-solid); }
   .stage { --fl: 96px; }
   .facts div { grid-template-columns: 1fr; gap: 0; }
 }
+@media (max-width: 900px) { .street-sign small { display: none; } }
