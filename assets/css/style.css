@@ -457,3 +457,54 @@ html:not(.quick) body.explore .info.open { background: var(--panel-solid); }
   .facts div { grid-template-columns: 1fr; gap: 0; }
 }
 @media (max-width: 900px) { .street-sign small { display: none; } }
+
+/* ============================================================
+   HEROES: standing heroes on floors, Pat Powers flying outside
+   ============================================================ */
+.hero-spot[hidden], .flyer[hidden] { display: none; }
+html.quick .hero-spot, body.doc .hero-spot, html.quick .hero-infos { display: none; }
+.hero { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.hero-sprite { display: block; width: 100%; height: 100%; background-size: 200% 100%; background-repeat: no-repeat; image-rendering: pixelated; animation: idle 1s steps(1) infinite; }
+@keyframes idle { 0% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+.hero:hover .hero-sprite, .hero:focus-visible .hero-sprite { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgba(255, 214, 90, .7)); }
+.hero:focus-visible { outline: 4px dashed var(--taxi); outline-offset: 6px; }
+/* the RPG-style "!" bobbing over their heads */
+.hero-mark {
+  position: absolute; left: calc(var(--mx) * var(--s) * 1px); top: calc(var(--my) * var(--s) * 1px - 52px);
+  transform: translateX(-50%); width: 30px; height: 40px; display: grid; place-items: center;
+  font: 400 16px/1 var(--head); color: var(--ink); background: var(--taxi);
+  border: var(--px) solid var(--ink); box-shadow: 3px 3px 0 rgba(0, 0, 0, .35);
+  animation: mark-bob .9s steps(2) infinite; pointer-events: none;
+}
+@keyframes mark-bob { 50% { transform: translate(-50%, -6px); } }
+.hero[aria-expanded="true"] .hero-mark { display: none; }
+.hero[aria-expanded="true"] .hero-sprite { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px rgba(255, 214, 90, .9)); }
+
+/* fun-fact panel */
+.hero-fact-head { display: flex; gap: 14px; align-items: center; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 4px dashed var(--steel); }
+.hero-face { flex: none; width: calc(var(--w) * 2px); height: calc(var(--h) * 2px); max-width: 124px; background-size: 200% 100%; background-position: 0 0; background-repeat: no-repeat; image-rendering: pixelated; }
+.hero-fact-head h2 { margin: 0; }
+.hero-fact-head .label { margin: 0 0 4px; }
+.fact-tag { display: inline-block; font: 400 10px/1 var(--head); text-transform: uppercase; color: var(--ink); background: var(--taxi); padding: 6px 8px; border: 3px solid var(--ink); }
+.fact { font-size: 26px; color: var(--cream); }
+
+/* Pat Powers' flyby on the landing page */
+.flyer { position: absolute; z-index: 4; width: calc(var(--w) * var(--s) * 1px); height: calc(var(--h) * var(--s) * 1px); --s: 4; }
+.flyer .hero-sprite { animation: none; }
+.flyer.flap .hero-sprite { background-position: 100% 0; }
+.flyer .hero-mark { top: calc(var(--my) * var(--s) * 1px - 50px); }
+
+/* panels on the landing page behave like the ones inside */
+.outside .info { display: none; }
+.outside .info.open { display: block; position: fixed; z-index: 25; width: min(420px, calc(100vw - 24px)); animation: pop-in .22s steps(3); background: var(--panel-solid); }
+.outside .info.open .info-inner { max-height: calc(100vh - 200px); overflow: auto; padding-right: 30px; }
+.outside .info.open.sheet { left: 8px; right: 8px; top: auto; bottom: 20px; width: auto; }
+
+@media (max-width: 760px) { .hero-mark { width: 24px; height: 32px; font-size: 12px; top: calc(var(--my) * var(--s) * 1px - 42px); } }
+@media (prefers-reduced-motion: reduce) { .hero-sprite, .hero-mark { animation: none; } }
+
+/* Pat switches to his upright idle hover while his fun fact is open */
+.flyer .idle-sprite { display: none; }
+.flyer.idle .hero-sprite:not(.idle-sprite) { display: none; }
+.flyer.idle .idle-sprite { display: block; }
+.flyer.idle.flap .idle-sprite { background-position: 100% 0; }

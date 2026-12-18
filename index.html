@@ -10,6 +10,14 @@ title: "Vasken's HQ"
   <p class="sky-sign pixel-box" data-at="shaft" data-side="left"><span class="tag">Built to protect &amp; entertain</span>Security keeps people safe. Games make their day better. This HQ does both.</p>
   <p class="sky-sign pixel-box" data-at="base" data-side="right"><span class="tag">Welcome</span>This is Vasken's HQ. Head down to the yellow door to go inside.</p>
 
+  {% for h in site.data.heroes %}{% if h.floor == "outside" %}
+  <div class="flyer" id="flyer" data-every="{{ h.every[0] }},{{ h.every[1] }}"
+       data-fly="{{ h.w }},{{ h.h }},{{ h.marker[0] }},{{ h.marker[1] }}" data-idle="{{ h.idle.w }},{{ h.idle.h }},{{ h.idle.marker[0] }},{{ h.idle.marker[1] }}"
+       style="--w: {{ h.w }}; --h: {{ h.h }};" hidden>
+    {% include hero-sprite.html %}
+  </div>
+  {% endif %}{% endfor %}
+
   <div id="door-sign" class="door-sign" aria-hidden="true">▼ ENTER ▼</div>
   <a id="door" class="door" href="{{ '/hq/' | relative_url }}" data-enter aria-label="Enter Vasken's HQ through the front door"></a>
 </div>
@@ -29,5 +37,7 @@ title: "Vasken's HQ"
 
 <p id="hint-up" class="hint pixel-box">▲ Scroll up to see the tower ▲</p>
 <p id="hint-down" class="hint pixel-box">▼ Head back down and click the door ▼</p>
+
+{% for h in site.data.heroes %}{% if h.floor == "outside" %}{% include hero-info.html %}{% endif %}{% endfor %}
 
 <noscript><p class="pixel-box noscript">JavaScript is off, so the tower can't be drawn. <a href="{{ '/hq/' | relative_url }}">Enter the HQ</a>.</p></noscript>

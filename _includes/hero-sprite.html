@@ -1,0 +1,8 @@
+{% comment %} A hero button: idle animation (two frames) and a bobbing "!" over the head. Uses `h`. {% endcomment %}
+<button class="hot hero" type="button" data-info="info-hero-{{ h.id }}" aria-controls="info-hero-{{ h.id }}" aria-expanded="false"
+        aria-label="{{ h.name }}, {{ h.role }}: click for a fun fact about {{ site.title }}"
+        style="--mx: {{ h.marker[0] }}; --my: {{ h.marker[1] }};">
+  <span class="hero-sprite" style="background-image: url('{{ '/assets/img/heroes/' | append: h.sprite | append: '.png' | relative_url }}');"></span>
+  {% if h.idle %}<span class="hero-sprite idle-sprite" style="background-image: url('{{ '/assets/img/heroes/' | append: h.idle.sprite | append: '.png' | relative_url }}');"></span>{% endif %}
+  <span class="hero-mark" aria-hidden="true">!</span>
+</button>

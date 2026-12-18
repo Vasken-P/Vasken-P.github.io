@@ -19,4 +19,9 @@
     {% endfor %}
   </div>
   {% endfor %}
+  {% for h in site.data.heroes %}{% if h.floor == here %}
+  <div class="obj hero-spot" data-chance="{{ h.chance }}" style="--x: {{ h.x }}; --y: -{{ h.foot }}; --w: {{ h.w }}; --h: {{ h.h }};" hidden>
+    {% include hero-sprite.html %}
+  </div>
+  {% endif %}{% endfor %}
 </div>

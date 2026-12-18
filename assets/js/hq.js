@@ -105,7 +105,7 @@
     if (on) closeInfo(false);
     // objects are only buttons while exploring
     const live = !on && body.classList.contains("explore");
-    document.querySelectorAll(".hot").forEach((b) => { b.tabIndex = live ? 0 : -1; b.setAttribute("aria-hidden", live ? "false" : "true"); });
+    document.querySelectorAll(".stage .hot").forEach((b) => { b.tabIndex = live ? 0 : -1; b.setAttribute("aria-hidden", live ? "false" : "true"); });   // room objects only, never Pat
   }
   document.querySelectorAll("[data-quick]").forEach((c) => c.addEventListener("change", () => setQuick(c.checked)));
   document.querySelectorAll("[data-quick-btn]").forEach((b) => b.addEventListener("click", () => setQuick(!html.classList.contains("quick"))));
@@ -148,14 +148,22 @@
     openBtn = null;
   }
   document.querySelectorAll(".hot").forEach((btn) => btn.addEventListener("click", () => {
-    if (html.classList.contains("quick")) return;
+    if (html.classList.contains("quick") && inside) return;
     openBtn === btn ? closeInfo() : openInfo(btn); // a second click puts it away
   }));
   document.querySelectorAll(".info-close").forEach((x) => x.addEventListener("click", () => closeInfo()));
   addEventListener("resize", () => { if (openBtn) place(document.getElementById(openBtn.dataset.info), openBtn); });
   setQuick(html.classList.contains("quick")); // sync the switches with the saved setting
 
+  window.HQ = { openInfo, closeInfo, isOpen: (b) => openBtn === b };   // the flyby (tower.js) checks this to pause
+
   if (!inside) return; // the rest only applies inside the tower
+
+  // ---------- heroes: each has a chance to be on its floor this visit (always the same spot) ----------
+  const forceAll = /[?&]heroes=all\b/.test(location.search);   // add ?heroes=all to the URL to see every hero
+  document.querySelectorAll(".hero-spot[data-chance]").forEach((spot) => {
+    if (forceAll || Math.random() * 100 < Number(spot.dataset.chance)) spot.hidden = false;
+  });
 
   // ---------- guide prompt ----------
   const box = document.getElementById("briefing");

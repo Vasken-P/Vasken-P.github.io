@@ -1,0 +1,81 @@
+# ============================================================
+#  THE HQ'S HEROES
+#  Each hero shares one fun fact about Vasken when clicked (click again to dismiss).
+#
+#  floor:   the floor they live on (0 = Lobby … 5 = Signal deck), or "outside" for the landing page
+#  x:       where they stand, % of the room width (centre of the sprite)
+#  chance:  % chance they're there on each visit to their floor
+#  sprite:  two idle frames side by side in assets/img/heroes/<sprite>.png
+#  w, h:    size of ONE frame in art pixels
+#  foot:    empty rows under their feet, so they stand on the floor line
+#  marker:  where the "!" sits: head centre x, top-of-head y (art pixels)
+#  every:   (Pat only) seconds between flybys while the top of the tower is in view
+# ============================================================
+- id: firewall
+  name: "Firewall"
+  role: "Cyber-guardian"
+  sprite: firewall
+  w: 30
+  h: 40
+  foot: 3
+  marker: [15, 1]
+  floor: 3
+  x: 30
+  chance: 40
+  fact: "Vasken was raised with cybersecurity in the family, so it's something he holds dear."
+
+- id: respawn
+  name: "Respawn"
+  role: "Gaming hero"
+  sprite: respawn
+  w: 30
+  h: 45
+  foot: 3
+  marker: [15, 1]
+  floor: 4
+  x: 36
+  chance: 40
+  fact: "Growing up with games gave Vasken a strong sense of how they work: their styles, types, art and gameplay loops."
+
+- id: cipher
+  name: "Cipher"
+  role: "Codebreaker"
+  sprite: cipher
+  w: 58
+  h: 45
+  foot: 4
+  marker: [33, 4]
+  floor: 2
+  x: 26
+  chance: 40
+  fact: "Vasken loves to analyse a problem and try to \"crack the code\" before rushing in."
+
+- id: overtime
+  name: "Overtime"
+  role: "Sports hero"
+  sprite: overtime
+  w: 34
+  h: 45
+  foot: 5
+  marker: [15, 3]
+  floor: 0
+  x: 27
+  chance: 40
+  fact: "Vasken isn't the competitive type, but he always finishes what he starts, and on time."
+
+- id: pat-powers
+  name: "Pat Powers"
+  role: "Flying hero"
+  sprite: pat-powers
+  w: 62
+  h: 22
+  foot: 3
+  marker: [44, 2]
+  floor: outside
+  every: [20, 30]
+  idle:                  # the upright hover he switches to while his fun fact is open
+    sprite: pat-idle
+    w: 34
+    h: 54
+    marker: [17, 2]
+  fact: "Vasken values community and treats everyone like family, even when their goals don't line up perfectly."

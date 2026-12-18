@@ -1,0 +1,13 @@
+{% comment %} A hero's fun-fact panel, opened by clicking the hero. Uses `h`. {% endcomment %}
+<section class="info panel hero-fact" id="info-hero-{{ h.id }}" aria-label="{{ h.name }}">
+  <button class="info-close" type="button" aria-label="Close {{ h.name }}'s fun fact">×</button>
+  <div class="info-inner">
+    <div class="hero-fact-head">
+      {% if h.idle %}{% assign face = h.idle %}{% else %}{% assign face = h %}{% endif %}
+      <span class="hero-face" style="--w: {{ face.w }}; --h: {{ face.h }}; background-image: url('{{ '/assets/img/heroes/' | append: face.sprite | append: '.png' | relative_url }}');" aria-hidden="true"></span>
+      <div><p class="label">{{ h.role }}</p><h2>{{ h.name }}</h2></div>
+    </div>
+    <p class="fact-tag">★ Fun fact</p>
+    <p class="fact">{{ h.fact }}</p>
+  </div>
+</section>

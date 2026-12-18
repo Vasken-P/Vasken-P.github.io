@@ -341,4 +341,65 @@
     down && down.classList.toggle("show", scrollY < max * 0.25);
   }
   addEventListener("scroll", hints, { passive: true }); hints();
+
+  // ---------- Pat Powers: flies past the top of the tower every 20-30 s while it's in view ----------
+  //  Click him and he stops to hover upright (idle pose) while his fun fact is open.
+  const flyer = document.getElementById("flyer");
+  if (flyer) {
+    const btn = flyer.querySelector(".hot");
+    const [minS, maxS] = (flyer.dataset.every || "20,30").split(",").map(Number);
+    const FLY = flyer.dataset.fly.split(",").map(Number);    // w, h, marker x, marker y (art px)
+    const IDLE = flyer.dataset.idle.split(",").map(Number);
+    const nearTop = () => scrollY < DECK_Y * PX;            // the antenna and upper deck are on screen
+    let fx = 0, fy = 0, flying = false, idle = false, timer = null, lastT = 0, flapT = 0, firstVisit = true;
+    const draw = () => { flyer.style.left = Math.round(fx / PX) * PX + "px"; flyer.style.top = Math.round(fy / PX) * PX + "px"; };
+    function setIdle(on) {
+      if (on === idle) return;
+      const [w, h, mx, my] = on ? IDLE : FLY, [pw, ph] = on ? FLY : IDLE;
+      fx += (pw - w) * PX / 2; fy += (ph - h) * PX / 2;     // keep him centred where he was
+      idle = on;
+      flyer.style.setProperty("--w", w); flyer.style.setProperty("--h", h);
+      btn.style.setProperty("--mx", mx); btn.style.setProperty("--my", my);
+      flyer.classList.toggle("idle", on); flyer.classList.remove("flap"); flapT = 0;
+      draw();
+    }
+    // runs before hq.js's click handler, so the fun-fact panel lines up with the idle pose
+    btn.addEventListener("click", () => { if (!reduce) setIdle(!(window.HQ && window.HQ.isOpen(btn))); });
+    const place = () => { flyer.style.setProperty("--s", PX); fy = (ANT_TOP + 60) * PX; };
+    function step(now) {
+      if (!flying) return;
+      const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
+      const open = window.HQ && window.HQ.isOpen(btn);
+      if (open !== idle) setIdle(open);                     // closed with the x or Esc: back to flying
+      flapT += dt;
+      if (idle) {
+        if (flapT > 0.5) { flapT = 0; flyer.classList.toggle("flap"); }     // slow float bob
+      } else {
+        fx += 240 * dt;
+        if (flapT > 0.18) { flapT = 0; flyer.classList.toggle("flap"); }    // cape flutter
+      }
+      draw();
+      if (!idle && fx > W * PX + 20) { flying = false; flyer.hidden = true; schedule(false); return; }
+      requestAnimationFrame(step);
+    }
+    function launch() {
+      timer = null;
+      if (!nearTop()) return;
+      setIdle(false); place(); fx = -FLY[0] * PX; flyer.hidden = false; draw();
+      flying = true; lastT = performance.now(); requestAnimationFrame(step);
+    }
+    function schedule(first) {
+      if (timer || flying || !nearTop()) return;
+      timer = setTimeout(launch, first ? 2500 : (minS + Math.random() * (maxS - minS)) * 1000);
+    }
+    if (reduce) {                                          // no motion: he hovers beside the antenna, idle
+      place(); fx = (cx + 20) * PX; setIdle(true); flyer.hidden = false; draw();
+    } else {
+      addEventListener("scroll", () => {
+        if (nearTop()) { if (!timer && !flying) { schedule(firstVisit); firstVisit = false; } }
+        else if (timer) { clearTimeout(timer); timer = null; firstVisit = true; }
+      }, { passive: true });
+      schedule(true);
+    }
+  }
 })();

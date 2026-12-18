@@ -45,6 +45,9 @@
           {% if o.info %}{% assign obj = o %}{% include info.html %}{% endif %}
         {% endfor %}
       </div>
+      <div class="hero-infos">
+        {% for h in site.data.heroes %}{% if h.floor == here %}{% include hero-info.html %}{% endif %}{% endfor %}
+      </div>
     {% endif %}
   </main>
 
